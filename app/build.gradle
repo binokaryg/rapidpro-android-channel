@@ -1,9 +1,5 @@
 apply plugin: 'com.android.application'
 
-// load our keystore configuration
-def keystore = new Properties()
-keystore.load(new FileInputStream(rootProject.file("keystore.properties")))
-
 android {
     compileSdkVersion 33
 
@@ -16,10 +12,10 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file(keystore['storeFile'])
-            storePassword keystore['storePassword']
-            keyAlias keystore['keyAlias']
-            keyPassword keystore['keyPassword']
+            storeFile file(System.env.ANDROID_KEYSTORE_PATH ?: signingConfigs.debug.storeFile)
+            storePassword System.env.ANDROID_KEYSTORE_PASSWORD ?: signingConfigs.debug.storePassword
+            keyAlias System.env.ANDROID_KEY_ALIAS ?: signingConfigs.debug.keyAlias
+            keyPassword System.env.ANDROID_KEY_PASSWORD ?: signingConfigs.debug.keyPassword
         }
     }
     buildTypes {
