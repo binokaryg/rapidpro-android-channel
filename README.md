@@ -34,10 +34,18 @@ build script for each pack it creates.
 
 ## Building
 
-You need to provide 2 additional deployment specific configuration files:
+You need to provide `app/google-services.json` pointing at the CHT
+Firebase project (pull from 1Password Vault Shared:
+`Firebase - RapidPro CHT Android`).
 
- * keystore.properties
- * app/google-services.json
+For signed release builds, set these environment variables. If any
+are unset, the debug signing config is used as a fallback so you can
+build without a release keystore:
+
+ * `ANDROID_KEYSTORE_PATH`
+ * `ANDROID_KEYSTORE_PASSWORD`
+ * `ANDROID_KEY_ALIAS`
+ * `ANDROID_KEY_PASSWORD`
 
 ```bash
 % ./gradlew assembleRelease
